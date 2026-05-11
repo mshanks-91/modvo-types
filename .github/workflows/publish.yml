@@ -1,4 +1,4 @@
-name: Publish package
+﻿name: Publish package
 
 on:
   push:
@@ -22,9 +22,8 @@ jobs:
         with:
           node-version: '22'
           registry-url: 'https://npm.pkg.github.com'
-          cache: 'pnpm'
 
-      - run: pnpm install --frozen-lockfile=false
+      - run: pnpm install --no-frozen-lockfile
 
       - run: pnpm build
 
