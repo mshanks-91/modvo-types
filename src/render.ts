@@ -47,3 +47,46 @@ export interface TestRenderResponse {
   outputUrl: string
   processingTimeMs: number
 }
+
+/** Phase 2 customer render request — single vehicle + single wheel, idempotent on the pair. */
+export interface PublicRenderRequest {
+  shopSlug: string
+  vehicleId: string
+  wheelSkuId: string
+}
+
+export interface PublicRenderResponse {
+  renderId: string
+  outputUrl: string
+  vehicleId: string
+  wheelSkuId: string
+  processingTimeMs: number
+  cached: boolean
+}
+
+/** GET /renders/:id — used by the share permalink page */
+export interface RenderDetailResponse {
+  renderId: string
+  outputUrl: string
+  vehicle: {
+    id: string
+    make: string
+    modelName: string
+    year: number
+    baseImageUrl: string
+  }
+  wheel: {
+    id: string
+    brand: string
+    modelName: string
+    finish: string
+    imageUrl: string
+  }
+  shop: {
+    slug: string
+    name: string
+    brandColor: string
+    logoUrl: string | null
+  }
+  createdAt: string
+}

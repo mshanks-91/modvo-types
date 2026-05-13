@@ -15,3 +15,7 @@ export interface Vehicle {
   segment: VehicleSegment
   baseImageUrl: string
 }
+
+export interface VehicleListResponse {
+  vehicles: Vehicle[]
+}
